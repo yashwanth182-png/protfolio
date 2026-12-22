@@ -57,7 +57,16 @@ const projects = [
     tags: ["Healthcare", "Appointments", "Patient Records", "Billing"],
     icon: HeartPulse, art: "hospital",
     details: "The hospital management concept organizes key administrative workflows, helping teams manage patient registration, appointments, doctor and department information, and billing in one application."
-  }
+  },
+  {
+  id: "mobile",
+  title: "Mobile Phone Market Analysis",
+  description: "An analysis of mobile phone prices, specifications and ratings to find the best phones under ₹15,000.",
+  tags: ["Data Analysis", "Price Comparison", "Ratings", "Data Visualization"],
+  icon: PieChart,
+  art: "mobile",
+  details: "This project compares mobile phones by price, specifications and ratings to identify the best value options under ₹15,000."
+},
 ];
 
 function Reveal({ children, className = "", delay = 0 }) {
