@@ -11,7 +11,7 @@ import {
 
 // Replace this with your deployed Google Apps Script Web App URL.
 // The URL is intentionally a placeholder until you deploy the script in apps-script/Code.gs.
-const GOOGLE_SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyf0U7lX70gpoZ0mxScU5_Bdmw6k0Z0heEvDMeyBUfrexKfX2IuAvPIwMALJ-d2WLul/exec";
 const EMAIL = "yashwanthmicky630@gmail.com";
 const h = React.createElement;
 const MotionDiv = motion.div;
