@@ -38,12 +38,204 @@ const services = [
 ];
 const projects = [
   {
-    id: "gym", title: "Gym Trainer",
-    description: "A fitness and gym trainer web application with trainer profiles, workout plans, exercise categories, diet plans, a BMI calculator, memberships, registration, and fitness progress tracking.",
-    tags: ["Fitness", "Workout Plans", "BMI Calculator", "Progress Tracking"],
-    icon: Dumbbell, art: "gym",
-    details: "The Gym Trainer concept brings everyday fitness tools into one place: explore trainer profiles, browse workout and diet plans, check BMI, choose a membership, and keep track of fitness progress."
+    import React, { useState } from "react";
+
+const PROJECTS = [
+  {
+    id: 1,
+    title: "Gym Trainer",
+    slogan: "MOVE WITH PURPOSE",
+    description:
+      "A fitness and gym trainer web application with trainer profiles, workout plans, exercise categories, diet plans, a BMI calculator, memberships, registration, and fitness progress tracking.",
+    overview:
+      "The Gym Trainer concept brings everyday fitness tools into one place: explore trainer profiles, browse workout and diet plans, check BMI, choose a membership, and keep track of fitness progress.",
+    tags: [
+      "Fitness",
+      "Workout Plans",
+      "BMI Calculator",
+      "Progress Tracking",
+    ],
+    accent: "from-indigo-100 to-purple-100",
+    badgeColor: "bg-indigo-600",
   },
+  {
+    id: 2,
+    title: "Online Voting System",
+    slogan: "ONE VOICE, ONE VOTE",
+    description:
+      "A web-based voting application with voter registration, candidate management, one-vote validation, live counting, result declaration, and an admin dashboard.",
+    overview:
+      "A streamlined digital election workflow featuring verified voter onboarding, tamper-resistant single-vote checks, real-time tallying, and transparent result publishing.",
+    tags: ["Voting", "Validation", "Live Results", "Admin Dashboard"],
+    accent: "from-teal-100 to-emerald-100",
+    badgeColor: "bg-teal-600",
+  },
+  {
+    id: 3,
+    title: "Hospital Management System",
+    slogan: "CARE CONNECTED",
+    description:
+      "A hospital management application for patient records, doctor and department management, appointment booking, billing, and an administrative dashboard.",
+    overview:
+      "Connects front-desk scheduling, department rosters, clinical histories, and billing into one unified workspace for staff and administrators.",
+    tags: ["Billing", "Healthcare", "Appointments", "Patient Records"],
+    accent: "from-rose-100 to-orange-100",
+    badgeColor: "bg-rose-600",
+  },
+];
+
+export default function ProjectsSection() {
+  const [selectedProject, setSelectedProject] = useState(null);
+
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-900">
+      {/* Top Navigation */}
+      <header className="sticky top-0 z-10 border-b border-slate-200/80 bg-white/90 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+          <a href="#top" className="flex items-center gap-2.5 font-semibold">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-xs font-bold text-white">
+              YB
+            </span>
+            <span>Yashwanth B S</span>
+          </a>
+
+          <nav className="hidden items-center gap-7 text-sm text-slate-600 md:flex">
+            <a href="#about" className="hover:text-slate-900">
+              About
+            </a>
+            <a href="#education" className="hover:text-slate-900">
+              Education
+            </a>
+            <a href="#skills" className="hover:text-slate-900">
+              Skills
+            </a>
+            <a href="#projects" className="font-medium text-slate-900">
+              Projects
+            </a>
+            <a href="#contact" className="hover:text-slate-900">
+              Contact
+            </a>
+          </nav>
+
+          <a
+            href="#contact"
+            className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-700"
+          >
+            Let&apos;s talk →
+          </a>
+        </div>
+      </header>
+
+      {/* Selected Projects Section */}
+      <section id="projects" className="mx-auto max-w-6xl px-6 py-16">
+        <p className="text-xs font-semibold tracking-[0.2em] text-slate-500 uppercase">
+          — Selected Projects
+        </p>
+        <h1 className="mt-3 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+          Ideas <span className="text-indigo-600">brought to life.</span>
+        </h1>
+        <p className="mt-3 max-w-xl text-base text-slate-600">
+          Application concepts focused on useful features, clear workflows, and
+          solving everyday problems.
+        </p>
+
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {PROJECTS.map((project) => (
+            <article
+              key={project.id}
+              onClick={() => setSelectedProject(project)}
+              className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+            >
+              <div
+                className={`flex h-44 flex-col items-center justify-center bg-gradient-to-br ${project.accent} p-6 text-center`}
+              >
+                <span
+                  className={`mb-2 inline-flex h-11 w-11 items-center justify-center rounded-xl text-sm font-bold text-white shadow ${project.badgeColor}`}
+                >
+                  {project.title
+                    .split(" ")
+                    .map((w) => w[0])
+                    .slice(0, 2)
+                    .join("")}
+                </span>
+                <span className="text-[11px] font-semibold tracking-[0.18em] text-slate-700 uppercase">
+                  {project.slogan}
+                </span>
+              </div>
+
+              <div className="flex flex-1 flex-col p-6">
+                <h2 className="text-xl font-semibold text-slate-900 group-hover:text-indigo-600">
+                  {project.title}
+                </h2>
+                <p className="mt-2.5 flex-1 text-sm leading-relaxed text-slate-600">
+                  {project.description}
+                </p>
+
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Project Overview Modal */}
+      {selectedProject && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-xs"
+          onClick={() => setSelectedProject(null)}
+        >
+          <div
+            className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="text-xs font-semibold tracking-[0.18em] text-slate-400 uppercase">
+                  — Project Overview
+                </p>
+                <h3 className="mt-1 text-2xl font-bold text-slate-900">
+                  {selectedProject.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedProject(null)}
+                aria-label="Close modal"
+                className="rounded-lg px-2.5 py-1 text-sm font-medium text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+              >
+                ✕
+              </button>
+            </div>
+
+            <p className="mt-4 text-sm leading-relaxed text-slate-600">
+              {selectedProject.overview}
+            </p>ag
+
+            <div className="mt-5 flex flex-wrap gap-2">
+              {selectedProject.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700"
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
   {
     id: "voting", title: "Online Voting System",
     description: "A web-based voting application with voter registration, candidate management, one-vote validation, live counting, result declaration, and an admin dashboard.",
