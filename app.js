@@ -38,27 +38,6 @@ const services = [
 ];
 const projects = [
   {
-    import React, { useState } from "react";
-
-const PROJECTS = [
-  {
-    id: 1,
-    title: "Gym Trainer",
-    slogan: "MOVE WITH PURPOSE",
-    description:
-      "A fitness and gym trainer web application with trainer profiles, workout plans, exercise categories, diet plans, a BMI calculator, memberships, registration, and fitness progress tracking.",
-    overview:
-      "The Gym Trainer concept brings everyday fitness tools into one place: explore trainer profiles, browse workout and diet plans, check BMI, choose a membership, and keep track of fitness progress.",
-    tags: [
-      "Fitness",
-      "Workout Plans",
-      "BMI Calculator",
-      "Progress Tracking",
-    ],
-    accent: "from-indigo-100 to-purple-100",
-    badgeColor: "bg-indigo-600",
-  },
-  {
     id: 2,
     title: "Online Voting System",
     slogan: "ONE VOICE, ONE VOTE",
